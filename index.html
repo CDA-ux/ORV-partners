@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>ORV Partenaires — Ice Blue Ultimate (FR/EN)</title>
+  <meta name="theme-color" content="#061017" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#061017; --panel:#0a141c; --panel-2:#0c1a22; --panel-3:#0b1821;
+      --text:#e8f5ff; --muted:#a9c0d1; --line:rgba(255,255,255,.10);
+      --ice:#7bd7ff; --ice-2:#4bb7ff; --a:#84f0ff; --b:#69d1ff;
+      --glow:0 0 0 2px rgba(123,215,255,.18) inset, 0 8px 24px rgba(75,183,255,.18);
+      --success:#00d4aa; --warning:#ffb800; --danger:#ff4757;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:
+      radial-gradient(1000px 700px at 50% -20%, rgba(75,183,255,.13), transparent 60%),
+      radial-gradient(900px 700px at -10% 120%, rgba(75,183,255,.10), transparent 60%),
+      var(--bg);
+      color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;
+      overflow-x:hidden}
+    .wrap{max-width:720px;margin:0 auto;padding:16px 16px 30px}
+
+    /* Header avec animation */
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;
+      animation:slideDown 0.8s ease-out}
+    .logo{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;
+      transition:transform 0.3s ease}
+    .logo:hover{transform:scale(1.05)}
+    .ring{width:24px;height:24px;border-radius:50%;border:2px solid rgba(123,215,255,.85);
+      box-shadow:0 0 24px rgba(75,183,255,.55);
+      animation:pulse 2s infinite}
+    .lang{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12px;
+      color:#cfe6f7;background:rgba(255,255,255,.03);cursor:pointer;
+      transition:all 0.3s ease;position:relative;overflow:hidden}
+    .lang:hover{background:rgba(123,215,255,.1);transform:translateY(-1px)}
+    .lang::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
+      transition:left 0.5s ease}
+    .lang:hover::before{left:100%}
+
+    /* Hero avec parallax et animations */
+    .hero{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+      background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.02));
+      padding:22px;animation:fadeInUp 1s ease-out 0.2s both}
+    .portal{position:absolute;right:6%;top:10%;width:260px;height:260px;border-radius:50%;
+      border:2px solid rgba(123,215,255,.8);
+      box-shadow:0 0 40px rgba(75,183,255,.6), inset 0 0 30px rgba(123,215,255,.28);
+      filter:blur(.15px);opacity:.85;pointer-events:none;
+      animation:float 6s ease-in-out infinite}
+    .k{letter-spacing:.24em;text-transform:uppercase;color:#cde6f5;font-size:11px;margin-bottom:8px;
+      animation:fadeIn 1s ease-out 0.4s both}
+    h1{font-size:30px;line-height:1.18;margin:0 0 8px;max-width:72%;
+      animation:fadeInUp 1s ease-out 0.6s both}
+    .sub{color:#d3e6f3;font-size:15px;line-height:1.6;margin:0 0 14px;max-width:78%;
+      animation:fadeInUp 1s ease-out 0.8s both}
+    .cta{display:flex;gap:10px;flex-wrap:wrap;animation:fadeInUp 1s ease-out 1s both}
+    .btn{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:transparent;
+      color:var(--text);font-weight:700;text-decoration:none;display:inline-block;
+      transition:all 0.3s ease;position:relative;overflow:hidden}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{border-color:rgba(123,215,255,.7);
+      background:linear-gradient(180deg,rgba(123,215,255,.22),rgba(75,183,255,.18));
+      box-shadow:var(--glow)}
+    .btn-primary:hover{box-shadow:0 0 0 3px rgba(123,215,255,.25) inset, 0 12px 32px rgba(75,183,255,.25)}
+    .btn-ghost{background:transparent}
+    .btn-ghost:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)}
+
+    /* Sections avec animations au scroll */
+    .section{margin-top:18px;border:1px solid var(--line);border-radius:18px;
+      background:rgba(255,255,255,.03);overflow:hidden;
+      opacity:0;transform:translateY(30px);transition:all 0.6s ease}
+    .section.visible{opacity:1;transform:translateY(0)}
+    .section .inner{padding:16px}
+    .section h3{margin:4px 0 8px;font-size:16px}
+
+    /* Headers avec gradient animé */
+    .bar{position:relative;padding:10px 14px;border-bottom:1px solid var(--line);
+      background:linear-gradient(90deg, rgba(123,215,255,.08), transparent);
+      overflow:hidden}
+    .bar::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+      background:linear-gradient(90deg,transparent,rgba(123,215,255,.15),transparent);
+      animation:shimmer 3s infinite}
+    .bar h3{margin:0;font-size:14px;text-transform:uppercase;letter-spacing:.16em;color:#cfe6f7;
+      position:relative;z-index:1}
+
+    /* Chips avec hover */
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    .chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;
+      background:rgba(255,255,255,.03);color:#cfe6f7;
+      transition:all 0.3s ease;cursor:default}
+    .chip:hover{background:rgba(123,215,255,.1);border-color:rgba(123,215,255,.3);
+      transform:translateY(-1px)}
+
+    /* Pills pour les catégories */
+    .pill{display:inline-flex;gap:8px;align-items:center;border-radius:999px;
+      border:1px solid var(--line);padding:6px 10px;color:#cfe6f7;font-size:12px;
+      background:rgba(123,215,255,.08);margin-bottom:8px;
+      transition:all 0.3s ease}
+    .pill:hover{background:rgba(123,215,255,.15);transform:translateY(-1px)}
+
+    /* Cards avec hover et micro-interactions */
+    .cards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+    .card{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;
+      padding:14px;transition:all 0.3s ease;cursor:pointer;position:relative;overflow:hidden}
+    .card::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;
+      background:linear-gradient(135deg,rgba(123,215,255,.05),transparent);
+      opacity:0;transition:opacity 0.3s ease}
+    .card:hover{transform:translateY(-3px);border-color:rgba(123,215,255,.3);
+      box-shadow:0 8px 25px rgba(0,0,0,.2)}
+    .card:hover::before{opacity:1}
+    .card h4{margin:0 0 6px;position:relative;z-index:1;font-size:16px}
+    .muted{color:var(--muted);font-size:13px;position:relative;z-index:1}
+
+    /* Specs grid pour le hero */
+    .specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+    .spec{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px;
+      padding:10px;text-align:center;transition:all 0.3s ease}
+    .spec:hover{transform:translateY(-2px);border-color:rgba(123,215,255,.3)}
+    .spec b{display:block;font-size:12px;color:var(--ice);margin-bottom:2px}
+    .spec span{font-size:11px;color:var(--muted)}
+
+    /* Timeline améliorée */
+    .timeline{position:relative;padding:12px 10px 6px}
+    .timeline::before{content:"";position:absolute;left:18px;top:10px;bottom:10px;width:2px;
+      background:linear-gradient(180deg,rgba(123,215,255,.6),transparent)}
+    .step{position:relative;padding-left:40px;margin:10px 0;
+      opacity:0;transform:translateX(-20px);transition:all 0.6s ease}
+    .step.visible{opacity:1;transform:translateX(0)}
+    .dot{position:absolute;left:10px;top:2px;width:16px;height:16px;border-radius:50%;
+      border:2px solid var(--ice);box-shadow:0 0 10px rgba(123,215,255,.5);
+      background:rgba(255,255,255,.03);transition:all 0.3s ease}
+    .step:hover .dot{transform:scale(1.2);box-shadow:0 0 15px rgba(123,215,255,.8)}
+
+    /* CTA wide avec gradient animé */
+    .cta-wide{display:grid;grid-template-columns:1fr;gap:10px;padding:14px;
+      background:linear-gradient(180deg,rgba(123,215,255,.06),rgba(255,255,255,.00));
+      position:relative;overflow:hidden}
+    .cta-wide::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+      background:linear-gradient(90deg,transparent,rgba(123,215,255,.1),transparent);
+      animation:shimmer 4s infinite}
+    .cta-wide .btn-primary{background:linear-gradient(180deg,rgba(132,240,255,.28),rgba(75,183,255,.22));
+      position:relative;z-index:1}
+
+    /* FAQ avec animations */
+    .faq details{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px;
+      padding:10px;transition:all 0.3s ease}
+    .faq details:hover{border-color:rgba(123,215,255,.3)}
+    .faq details[open]{background:rgba(123,215,255,.05)}
+    .faq summary{cursor:pointer;font-weight:600;transition:color 0.3s ease;
+      position:relative;padding-right:20px}
+    .faq summary:hover{color:var(--ice)}
+    .faq summary::after{content:"▼";position:absolute;right:0;top:0;
+      transition:transform 0.3s ease;font-size:12px}
+    .faq details[open] summary::after{transform:rotate(180deg)}
+    .faq details + details{margin-top:8px}
+    .faq .q{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);
+      animation:fadeInUp 0.3s ease}
+
+    /* Progress bar */
+    .progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--ice);
+      z-index:1000;transition:width 0.1s ease}
+
+    /* Scroll to top */
+    .scroll-top{position:fixed;bottom:20px;right:20px;width:50px;height:50px;
+      background:linear-gradient(135deg,var(--ice),var(--ice-2));border:none;border-radius:50%;
+      color:var(--bg);cursor:pointer;opacity:0;visibility:hidden;
+      transition:all 0.3s ease;z-index:100}
+    .scroll-top.visible{opacity:1;visibility:visible}
+    .scroll-top:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(123,215,255,.3)}
+
+    /* Watermarks */
+    body::after{content:"ORYVA";position:fixed;left:10px;bottom:10px;color:#b7d0e0;opacity:.05;
+      font-weight:800;letter-spacing:.28em;font-size:24px;pointer-events:none}
+    .hero::after{content:"ORV";position:absolute;left:18px;top:18px;font-weight:800;
+      letter-spacing:.3em;font-size:12px;color:#e8f5ff;opacity:.06}
+
+    footer{color:#bcd4e3;text-align:center;font-size:12px;margin-top:20px;opacity:.85;
+      animation:fadeIn 1s ease-out 1.5s both}
+
+    /* Animations */
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 24px rgba(75,183,255,.55)}50%{box-shadow:0 0 35px rgba(75,183,255,.8)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes shimmer{0%{left:-100%}100%{left:100%}}
+
+    /* Responsive */
+    @media(min-width:680px){
+      .wrap{max-width:920px}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .specs{grid-template-columns:repeat(4,1fr)}
+      h1{font-size:36px}
+    }
+
+    /* Dark mode toggle */
+    .theme-toggle{position:fixed;top:20px;right:20px;width:40px;height:40px;
+      background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:50%;
+      color:var(--text);cursor:pointer;transition:all 0.3s ease;z-index:100}
+    .theme-toggle:hover{background:rgba(123,215,255,.1);transform:rotate(180deg)}
+
+    /* Loading animation */
+    .loading{position:fixed;top:0;left:0;width:100%;height:100%;
+      background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;
+      opacity:1;transition:opacity 0.5s ease}
+    .loading.hidden{opacity:0;pointer-events:none}
+    .spinner{width:50px;height:50px;border:3px solid rgba(123,215,255,.3);
+      border-top:3px solid var(--ice);border-radius:50%;animation:spin 1s linear infinite}
+    @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop">↑</button>
+
+  <div class="wrap">
+    <header>
+      <div class="logo"><span class="ring" aria-hidden="true"></span><span>ORV</span></div>
+      <button id="langToggle" class="lang" aria-label="Basculer la langue">FR / EN</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Héros">
+      <span class="portal" aria-hidden="true"></span>
+
+      <div class="k" data-i18n="k.partners">Partenaires</div>
+      <h1 data-i18n="hero.title">Co-créez le futur de la finance collaborative.</h1>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>ORV Partenaires — Ice Blue Ultimate (FR/EN)</title>
+  <meta name="theme-color" content="#061017" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#061017; --panel:#0a141c; --panel-2:#0c1a22; --panel-3:#0b1821;
+      --text:#e8f5ff; --muted:#a9c0d1; --line:rgba(255,255,255,.10);
+      --ice:#7bd7ff; --ice-2:#4bb7ff; --a:#84f0ff; --b:#69d1ff;
+      --glow:0 0 0 2px rgba(123,215,255,.18) inset, 0 8px 24px rgba(75,183,255,.18);
+      --success:#00d4aa; --warning:#ffb800; --danger:#ff4757;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:
+      radial-gradient(1000px 700px at 50% -20%, rgba(75,183,255,.13), transparent 60%),
+      radial-gradient(900px 700px at -10% 120%, rgba(75,183,255,.10), transparent 60%),
+      var(--bg);
+      color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;
+      overflow-x:hidden}
+    .wrap{max-width:720px;margin:0 auto;padding:16px 16px 30px}
+
+    /* Header avec animation */
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;
+      animation:slideDown 0.8s ease-out}
+    .logo{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;
+      transition:transform 0.3s ease}
+    .logo:hover{transform:scale(1.05)}
+    .ring{width:24px;height:24px;border-radius:50%;border:2px solid rgba(123,215,255,.85);
+      box-shadow:0 0 24px rgba(75,183,255,.55);
+      animation:pulse 2s infinite}
+    .lang{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12px;
+      color:#cfe6f7;background:rgba(255,255,255,.03);cursor:pointer;
+      transition:all 0.3s ease;position:relative;overflow:hidden}
+    .lang:hover{background:rgba(123,215,255,.1);transform:translateY(-1px)}
+    .lang::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
+      transition:left 0.5s ease}
+    .lang:hover::before{left:100%}
+
+    /* Hero avec parallax et animations */
+    .hero{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+      background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.02));
+      padding:22px;animation:fadeInUp 1s ease-out 0.2s both}
+    .portal{position:absolute;right:6%;top:10%;width:260px;height:260px;border-radius:50%;
+      border:2px solid rgba(123,215,255,.8);
+      box-shadow:0 0 40px rgba(75,183,255,.6), inset 0 0 30px rgba(123,215,255,.28);
+      filter:blur(.15px);opacity:.85;pointer-events:none;
+      animation:float 6s ease-in-out infinite}
+    .k{letter-spacing:.24em;text-transform:uppercase;color:#cde6f5;font-size:11px;margin-bottom:8px;
+      animation:fadeIn 1s ease-out 0.4s both}
+    h1{font-size:30px;line-height:1.18;margin:0 0 8px;max-width:72%;
+      animation:fadeInUp 1s ease-out 0.6s both}
+    .sub{color:#d3e6f3;font-size:15px;line-height:1.6;margin:0 0 14px;max-width:78%;
+      animation:fadeInUp 1s ease-out 0.8s both}
+    .cta{display:flex;gap:10px;flex-wrap:wrap;animation:fadeInUp 1s ease-out 1s both}
+    .btn{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:transparent;
+      color:var(--text);font-weight:700;text-decoration:none;display:inline-block;
+      transition:all 0.3s ease;position:relative;overflow:hidden}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{border-color:rgba(123,215,255,.7);
+      background:linear-gradient(180deg,rgba(123,215,255,.22),rgba(75,183,255,.18));
+      box-shadow:var(--glow)}
+    .btn-primary:hover{box-shadow:0 0 0 3px rgba(123,215,255,.25) inset, 0 12px 32px rgba(75,183,255,.25)}
+    .btn-ghost{background:transparent}
+    .btn-ghost:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)}
+
+    /* Sections avec animations au scroll */
+    .section{margin-top:18px;border:1px solid var(--line);border-radius:18px;
+      background:rgba(255,255,255,.03);overflow:hidden;
+      opacity:0;transform:translateY(30px);transition:all 0.6s ease}
+    .section.visible{opacity:1;transform:translateY(0)}
+    .section .inner{padding:16px}
+    .section h3{margin:4px 0 8px;font-size:16px}
+
+    /* Headers avec gradient animé */
+    .bar{position:relative;padding:10px 14px;border-bottom:1px solid var(--line);
+      background:linear-gradient(90deg, rgba(123,215,255,.08), transparent);
+      overflow:hidden}
+    .bar::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+      background:linear-gradient(90deg,transparent,rgba(123,215,255,.15),transparent);
+      animation:shimmer 3s infinite}
+    .bar h3{margin:0;font-size:14px;text-transform:uppercase;letter-spacing:.16em;color:#cfe6f7;
+      position:relative;z-index:1}
+
+    /* Chips avec hover */
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    .chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;
+      background:rgba(255,255,255,.03);color:#cfe6f7;
+      transition:all 0.3s ease;cursor:default}
+    .chip:hover{background:rgba(123,215,255,.1);border-color:rgba(123,215,255,.3);
+      transform:translateY(-1px)}
+
+    /* Pills pour les catégories */
+    .pill{display:inline-flex;gap:8px;align-items:center;border-radius:999px;
+      border:1px solid var(--line);padding:6px 10px;color:#cfe6f7;font-size:12px;
+      background:rgba(123,215,255,.08);margin-bottom:8px;
+      transition:all 0.3s ease}
+    .pill:hover{background:rgba(123,215,255,.15);transform:translateY(-1px)}
+
+    /* Cards avec hover et micro-interactions */
+    .cards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+    .card{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;
+      padding:14px;transition:all 0.3s ease;cursor:pointer;position:relative;overflow:hidden}
+    .card::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;
+      background:linear-gradient(135deg,rgba(123,215,255,.05),transparent);
+      opacity:0;transition:opacity 0.3s ease}
+    .card:hover{transform:translateY(-3px);border-color:rgba(123,215,255,.3);
+      box-shadow:0 8px 25px rgba(0,0,0,.2)}
+    .card:hover::before{opacity:1}
+    .card h4{margin:0 0 6px;position:relative;z-index:1;font-size:16px}
+    .muted{color:var(--muted);font-size:13px;position:relative;z-index:1}
+
+    /* Specs grid pour le hero */
+    .specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+    .spec{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px;
+      padding:10px;text-align:center;transition:all 0.3s ease}
+    .spec:hover{transform:translateY(-2px);border-color:rgba(123,215,255,.3)}
+    .spec b{display:block;font-size:12px;color:var(--ice);margin-bottom:2px}
+    .spec span{font-size:11px;color:var(--muted)}
+
+    /* Timeline améliorée */
+    .timeline{position:relative;padding:12px 10px 6px}
+    .timeline::before{content:"";position:absolute;left:18px;top:10px;bottom:10px;width:2px;
+      background:linear-gradient(180deg,rgba(123,215,255,.6),transparent)}
+    .step{position:relative;padding-left:40px;margin:10px 0;
+      opacity:0;transform:translateX(-20px);transition:all 0.6s ease}
+    .step.visible{opacity:1;transform:translateX(0)}
+    .dot{position:absolute;left:10px;top:2px;width:16px;height:16px;border-radius:50%;
+      border:2px solid var(--ice);box-shadow:0 0 10px rgba(123,215,255,.5);
+      background:rgba(255,255,255,.03);transition:all 0.3s ease}
+    .step:hover .dot{transform:scale(1.2);box-shadow:0 0 15px rgba(123,215,255,.8)}
+
+    /* CTA wide avec gradient animé */
+    .cta-wide{display:grid;grid-template-columns:1fr;gap:10px;padding:14px;
+      background:linear-gradient(180deg,rgba(123,215,255,.06),rgba(255,255,255,.00));
+      position:relative;overflow:hidden}
+    .cta-wide::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+      background:linear-gradient(90deg,transparent,rgba(123,215,255,.1),transparent);
+      animation:shimmer 4s infinite}
+    .cta-wide .btn-primary{background:linear-gradient(180deg,rgba(132,240,255,.28),rgba(75,183,255,.22));
+      position:relative;z-index:1}
+
+    /* FAQ avec animations */
+    .faq details{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px;
+      padding:10px;transition:all 0.3s ease}
+    .faq details:hover{border-color:rgba(123,215,255,.3)}
+    .faq details[open]{background:rgba(123,215,255,.05)}
+    .faq summary{cursor:pointer;font-weight:600;transition:color 0.3s ease;
+      position:relative;padding-right:20px}
+    .faq summary:hover{color:var(--ice)}
+    .faq summary::after{content:"▼";position:absolute;right:0;top:0;
+      transition:transform 0.3s ease;font-size:12px}
+    .faq details[open] summary::after{transform:rotate(180deg)}
+    .faq details + details{margin-top:8px}
+    .faq .q{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);
+      animation:fadeInUp 0.3s ease}
+
+    /* Progress bar */
+    .progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--ice);
+      z-index:1000;transition:width 0.1s ease}
+
+    /* Scroll to top */
+    .scroll-top{position:fixed;bottom:20px;right:20px;width:50px;height:50px;
+      background:linear-gradient(135deg,var(--ice),var(--ice-2));border:none;border-radius:50%;
+      color:var(--bg);cursor:pointer;opacity:0;visibility:hidden;
+      transition:all 0.3s ease;z-index:100}
+    .scroll-top.visible{opacity:1;visibility:visible}
+    .scroll-top:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(123,215,255,.3)}
+
+    /* Watermarks */
+    body::after{content:"ORYVA";position:fixed;left:10px;bottom:10px;color:#b7d0e0;opacity:.05;
+      font-weight:800;letter-spacing:.28em;font-size:24px;pointer-events:none}
+    .hero::after{content:"ORV";position:absolute;left:18px;top:18px;font-weight:800;
+      letter-spacing:.3em;font-size:12px;color:#e8f5ff;opacity:.06}
+
+    footer{color:#bcd4e3;text-align:center;font-size:12px;margin-top:20px;opacity:.85;
+      animation:fadeIn 1s ease-out 1.5s both}
+
+    /* Animations */
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 24px rgba(75,183,255,.55)}50%{box-shadow:0 0 35px rgba(75,183,255,.8)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes shimmer{0%{left:-100%}100%{left:100%}}
+
+    /* Responsive */
+    @media(min-width:680px){
+      .wrap{max-width:920px}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .specs{grid-template-columns:repeat(4,1fr)}
+      h1{font-size:36px}
+    }
+
+    /* Dark mode toggle */
+    .theme-toggle{position:fixed;top:20px;right:20px;width:40px;height:40px;
+      background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:50%;
+      color:var(--text);cursor:pointer;transition:all 0.3s ease;z-index:100}
+    .theme-toggle:hover{background:rgba(123,215,255,.1);transform:rotate(180deg)}
+
+    /* Loading animation */
+    .loading{position:fixed;top:0;left:0;width:100%;height:100%;
+      background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;
+      opacity:1;transition:opacity 0.5s ease}
+    .loading.hidden{opacity:0;pointer-events:none}
+    .spinner{width:50px;height:50px;border:3px solid rgba(123,215,255,.3);
+      border-top:3px solid var(--ice);border-radius:50%;animation:spin 1s linear infinite}
+    @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop">↑</button>
+
+  <div class="wrap">
+    <header>
+      <div class="logo"><span class="ring" aria-hidden="true"></span><span>ORV</span></div>
+      <button id="langToggle" class="lang" aria-label="Basculer la langue">FR / EN</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Héros">
+      <span class="portal" aria-hidden="true"></span>
+
+      <div class="k" data-i18n="k.partners">Partenaires</div>
+      <h1 data-i18n="hero.title">Co-créez le futur de la finance collaborative.</h1>
+      <p class="sub" data-i18n="hero.subtitle">
+        Plateforme où votre expertise — trader, expert financier ou développeur de bot — trouve sa pleine valeur. Rejoignez un écosystème en croissance et amplifiez votre impact.
+      </p>
+
+      <div class="cta">
+        <a href="#apply" class="btn btn-primary" data-i18n="cta.apply">Devenir partenaire</a>
+        <a href="#categories" class="btn btn-ghost" data-i18n="cta.discover">Découvrir</a>
+      </div>
+
+      <div class="specs" role="list">
+        <div class="spec" role="listitem"><b data-i18n="specs.cats">3 catégories</b><span data-i18n="specs.cats_desc">Traders • Experts • Bots</span></div>
+        <div class="spec" role="listitem"><b data-i18n="specs.sandbox">Sandbox</b><span data-i18n="specs.sandbox_desc">Tests & intégration</span></div>
+        <div class="spec" role="listitem"><b data-i18n="specs.rev">Rev‑share</b><span data-i18n="specs.rev_desc">Modèle transparent</span></div>
+        <div class="spec" role="listitem"><b data-i18n="specs.withdraw">Retraits</b><span data-i18n="specs.withdraw_desc">24–48 h ouvrées</span></div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories" class="section" aria-labelledby="categoriesTitle">
+      <div class="bar"><h3 id="categoriesTitle" data-i18n="categories.title">Votre expertise, notre force</h3></div>
+      <div class="inner">
+        <div class="cards">
+          <div class="card">
+            <div class="pill" data-i18n="categories.trader_pill">Trader certifié</div>
+            <h4 data-i18n="categories.trader_title">Monétisez votre discipline</h4>
+            <p class="muted" data-i18n="categories.trader_desc">Accédez au capital de la communauté avec un modèle de rémunération stable, pour vous concentrer sur le trading.</p>
+          </div>
+          <div class="card">
+            <div class="pill" data-i18n="categories.expert_pill">Experts & dev bots</div>
+            <h4 data-i18n="categories.expert_title">Intégrez vos stratégies</h4>
+            <p class="muted" data-i18n="categories.expert_desc">Exécution sécurisée et auditable pour monétiser vos algorithmes et contribuer à la performance.</p>
+          </div>
+          <div class="card">
+            <div class="pill" data-i18n="categories.algo_pill">Fournisseurs d'algo</div>
+            <h4 data-i18n="categories.algo_title">Connectez vos bots</h4>
+            <p class="muted" data-i18n="categories.algo_desc">APIs et environnement sécurisé pour distribuer vos stratégies à une audience qualifiée.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS TIMELINE -->
+    <section id="process" class="section" aria-labelledby="processTitle">
+      <div class="bar"><h3 id="processTitle" data-i18n="process.title">Processus</h3></div>
+      <div class="timeline">
+        <div class="step">
+          <span class="dot"></span>
+          <b data-i18n="process.1">Candidature</b>
+          <p class="muted" data-i18n="process.1_desc">Profil, track record, documentation technique</p>
+        </div>
+        <div class="step">
+          <span class="dot"></span>
+          <b data-i18n="process.2">Évaluation</b>
+          <p class="muted" data-i18n="process.2_desc">Tests, vérifications, cadre du risque</p>
+        </div>
+        <div class="step">
+          <span class="dot"></span>
+          <b data-i18n="process.3">Sandbox</b>
+          <p class="muted" data-i18n="process.3_desc">Données démo/historiques, API, webhooks</p>
+        </div>
+        <div class="step">
+          <span class="dot"></span>
+          <b data-i18n="process.4">Go‑Live</b>
+          <p class="muted" data-i18n="process.4_desc">Monitoring, coupe‑circuits, rev‑share</p>
+        </div>
+      </div>
+      <div class="cta-wide">
+        <a class="btn btn-primary" href="#apply" data-i18n="cta.apply">Devenir partenaire</a>
+      </div>
+    </section>
+
+    <!-- FAQ ENRICHIE -->
+    <section id="faq" class="section faq" aria-labelledby="faqTitle">
+      <div class="bar"><h3 id="faqTitle">FAQ</h3></div>
+      <div class="inner">
+        <details>
+          <summary data-i18n="faq.q1">Rémunération</summary>
+          <div class="q" data-i18n="faq.a1">Salaire possible + part variable sur frais de performance; accès Défi Capital pour les meilleurs.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">Sécurité & conformité</summary>
+          <div class="q" data-i18n="faq.a2">KYC, limites de risque strictes, coupe‑circuits et bots de sécurité.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">Intégration</summary>
+          <div class="q" data-i18n="faq.a3">APIs + sandbox, accompagnement support.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">DAO</summary>
+          <div class="q" data-i18n="faq.a4">Influencez la feuille de route, pas la gestion des investissements.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="apply" class="section" aria-labelledby="applyTitle">
+      <div class="bar"><h3 id="applyTitle" data-i18n="apply.title">Prêt à rejoindre ORV ?</h3></div>
+      <div class="inner">
+        <p class="muted" data-i18n="apply.desc">Soumettez votre profil, vos références et votre approche. Réponse sous 5 à 10 jours ouvrés.</p>
+        <div class="cta">
+          <a href="#" class="btn btn-primary" data-i18n="cta.apply">Devenir partenaire</a>
+          <a href="#" class="btn" data-i18n="cta.contact">Nous contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>© ORV • <span data-i18n="footer.partners">Partenaires</span></footer>
+  </div>
+
+  <script>
+    // Dictionnaire FR/EN enrichi
+    const dict = {
+      fr: {
+        "k.partners":"Partenaires",
+        "hero.title":"Co-créez le futur de la finance collaborative.",
+        "hero.subtitle":"Plateforme où votre expertise — trader, expert financier ou développeur de bot — trouve sa pleine valeur. Rejoignez un écosystème en croissance et amplifiez votre impact.",
+        "cta.apply":"Devenir partenaire",
+        "cta.discover":"Découvrir",
+        "cta.contact":"Nous contacter",
+        "specs.cats":"3 catégories","specs.cats_desc":"Traders • Experts • Bots",
+        "specs.sandbox":"Sandbox","specs.sandbox_desc":"Tests & intégration",
+        "specs.rev":"Rev‑share","specs.rev_desc":"Modèle transparent",
+        "specs.withdraw":"Retraits","specs.withdraw_desc":"24–48 h ouvrées",
+        "categories.title":"Votre expertise, notre force",
+        "categories.trader_pill":"Trader certifié",
+        "categories.trader_title":"Monétisez votre discipline",
+        "categories.trader_desc":"Accédez au capital de la communauté avec un modèle de rémunération stable, pour vous concentrer sur le trading.",
+        "categories.expert_pill":"Experts & dev bots",
+        "categories.expert_title":"Intégrez vos stratégies",
+        "categories.expert_desc":"Exécution sécurisée et auditable pour monétiser vos algorithmes et contribuer à la performance.",
+        "categories.algo_pill":"Fournisseurs d'algo",
+        "categories.algo_title":"Connectez vos bots",
+        "categories.algo_desc":"APIs et environnement sécurisé pour distribuer vos stratégies à une audience qualifiée.",
+        "process.title":"Processus",
+        "process.1":"Candidature","process.1_desc":"Profil, track record, documentation technique",
+        "process.2":"Évaluation","process.2_desc":"Tests, vérifications, cadre du risque",
+        "process.3":"Sandbox","process.3_desc":"Données démo/historiques, API, webhooks",
+        "process.4":"Go‑Live","process.4_desc":"Monitoring, coupe‑circuits, rev‑share",
+        "apply.title":"Prêt à rejoindre ORV ?","apply.desc":"Soumettez votre profil, vos références et votre approche. Réponse sous 5 à 10 jours ouvrés.",
+        "footer.partners":"Partenaires",
+        "faq.q1":"Rémunération",
+        "faq.a1":"Salaire possible + part variable sur frais de performance; accès Défi Capital pour les meilleurs.",
+        "faq.q2":"Sécurité & conformité",
+        "faq.a2":"KYC, limites de risque strictes, coupe‑circuits et bots de sécurité.",
+        "faq.q3":"Intégration",
+        "faq.a3":"APIs + sandbox, accompagnement support.",
+        "faq.q4":"DAO",
+        "faq.a4":"Influencez la feuille de route, pas la gestion des investissements."
+      },
+      en: {
+        "k.partners":"Partners",
+        "hero.title":"Co-create the future of collaborative finance.",
+        "hero.subtitle":"Platform where your expertise — trader, financial expert or bot developer — finds its full value. Join a growing ecosystem and amplify your impact.",
+        "cta.apply":"Become a partner",
+        "cta.discover":"Discover",
+        "cta.contact":"Contact us",
+        "specs.cats":"3 categories","specs.cats_desc":"Traders • Experts • Bots",
+        "specs.sandbox":"Sandbox","specs.sandbox_desc":"Tests & integration",
+        "specs.rev":"Rev‑share","specs.rev_desc":"Transparent model",
+        "specs.withdraw":"Withdrawals","specs.withdraw_desc":"24–48 business hours",
+        "categories.title":"Your expertise, our strength",
+        "categories.trader_pill":"Certified trader",
+        "categories.trader_title":"Monetize your discipline",
+        "categories.trader_desc":"Access community capital with a stable compensation model, to focus on trading.",
+        "categories.expert_pill":"Experts & bot devs",
+        "categories.expert_title":"Integrate your strategies",
+        "categories.expert_desc":"Secure and auditable execution to monetize your algorithms and contribute to performance.",
+        "categories.algo_pill":"Algorithm providers",
+        "categories.algo_title":"Connect your bots",
+        "categories.algo_desc":"APIs and secure environment to distribute your strategies to a qualified audience.",
+        "process.title":"Process",
+        "process.1":"Application","process.1_desc":"Profile, track record, technical documentation",
+        "process.2":"Evaluation","process.2_desc":"Tests, checks, risk framework",
+        "process.3":"Sandbox","process.3_desc":"Demo/historical data, API, webhooks",
+        "process.4":"Go‑Live","process.4_desc":"Monitoring, kill‑switches, rev‑share",
+        "apply.title":"Ready to join ORV?","apply.desc":"Submit your profile, references and approach. We reply within 5–10 business days.",
+        "footer.partners":"Partners",
+        "faq.q1":"Compensation",
+        "faq.a1":"Possible salary + variable part on performance fees; access to Capital Challenge for the best.",
+        "faq.q2":"Security & compliance",
+        "faq.a2":"KYC, strict risk limits, kill‑switches and security bots.",
+        "faq.q3":"Integration",
+        "faq.a3":"APIs + sandbox, support assistance.",
+        "faq.q4":"DAO",
+        "faq.a4":"Influence the roadmap, not investment management."
+      }
+    };
+
+    let current = 'fr';
+
+    // Fonctions utilitaires
+    function setLang(lang){
+      current = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        const txt = dict[lang][key];
+        if(typeof txt === 'string'){ el.textContent = txt; }
+      });
+      document.getElementById('langToggle').textContent = lang === 'fr' ? 'FR / EN' : 'EN / FR';
+    }
+
+    // Intersection Observer pour les animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+
+          // Animation des steps de timeline
+          if (entry.target.classList.contains('timeline')) {
+            const steps = entry.target.querySelectorAll('.step');
+            steps.forEach((step, index) => {
+              setTimeout(() => {
+                step.classList.add('visible');
+              }, index * 200);
+            });
+          }
+        }
+      });
+    }, observerOptions);
+
+    // Progress bar
+    function updateProgressBar() {
+      const scrollTop = window.pageYOffset;
+      const docHeight = document.body.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      document.getElementById('progressBar').style.width = scrollPercent + '%';
+    }
+
+    // Scroll to top
+    function toggleScrollTop() {
+      const scrollTop = document.getElementById('scrollTop');
+      if (window.pageYOffset > 300) {
+        scrollTop.classList.add('visible');
+      } else {
+        scrollTop.classList.remove('visible');
+      }
+    }
+
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      // Masquer le loading
+      setTimeout(() => {
+        document.getElementById('loading').classList.add('hidden');
+      }, 1000);
+
+      // Observer les sections
+      document.querySelectorAll('.section, .timeline').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Language toggle
+      document.getElementById('langToggle').addEventListener('click', () => {
+        setLang(current === 'fr' ? 'en' : 'fr');
+      });
+
+      // Scroll to top
+      document.getElementById('scrollTop').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Theme toggle (placeholder)
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        // Placeholder pour future fonctionnalité
+        console.log('Theme toggle clicked');
+      });
+
+      // Smooth scroll pour les liens
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Initialiser la langue
+      setLang('fr');
+    });
+
+    // Scroll events
+    window.addEventListener('scroll', () => {
+      updateProgressBar();
+      toggleScrollTop();
+    });
+
+    // Parallax effect pour le portal
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const portal = document.querySelector('.portal');
+      if (portal) {
+        portal.style.transform = `translateY(${scrolled * 0.1}px)`;
+      }
+    });
+  </script>
+</body>
+</html>￼Enter      <p class="sub" data-i18n="hero.subtitle">
+        Plateforme où votre expertise — trader, expert financier ou développeur de bot — trouve sa pleine valeur. Rejoignez un écosystème en croissance et amplifiez votre impact.
+      </p>
+
+      <div class="cta">
+        <a href="#apply" class="btn btn-primary" data-i18n="cta.apply">Devenir partenaire</a>
+        <a href="#categories" class="btn btn-ghost" data-i18n="cta.discover">Découvrir</a>
+      </div>
+
+      <div class="specs" role="list">
+        <div class="spec" role="listitem"><b data-i18n="specs.cats">3 catégories</b><span data-i18n="specs.cats_desc">Traders • Experts • Bots</span></div>
+        <div class="spec" role="listitem"><b data-i18n="specs.sandbox">Sandbox</b><span data-i18n="specs.sandbox_desc">Tests & intégration</span></div>
+        <div class="spec" role="listitem"><b data-i18n="specs.rev">Rev‑share</b><span data-i18n="specs.rev_desc">Modèle transparent</span></div>
+        <div class="spec" role="listitem"><b data-i18n="specs.withdraw">Retraits</b><span data-i18n="specs.withdraw_desc">24–48 h ouvrées</span></div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories" class="section" aria-labelledby="categoriesTitle">
+      <div class="bar"><h3 id="categoriesTitle" data-i18n="categories.title">Votre expertise, notre force</h3></div>
+      <div class="inner">
+        <div class="cards">
+          <div class="card">
+            <div class="pill" data-i18n="categories.trader_pill">Trader certifié</div>
+            <h4 data-i18n="categories.trader_title">Monétisez votre discipline</h4>
+            <p class="muted" data-i18n="categories.trader_desc">Accédez au capital de la communauté avec un modèle de rémunération stable, pour vous concentrer sur le trading.</p>
+          </div>
+          <div class="card">
+            <div class="pill" data-i18n="categories.expert_pill">Experts & dev bots</div>
+            <h4 data-i18n="categories.expert_title">Intégrez vos stratégies</h4>
+            <p class="muted" data-i18n="categories.expert_desc">Exécution sécurisée et auditable pour monétiser vos algorithmes et contribuer à la performance.</p>
+          </div>
+          <div class="card">
+            <div class="pill" data-i18n="categories.algo_pill">Fournisseurs d'algo</div>
+            <h4 data-i18n="categories.algo_title">Connectez vos bots</h4>
+            <p class="muted" data-i18n="categories.algo_desc">APIs et environnement sécurisé pour distribuer vos stratégies à une audience qualifiée.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS TIMELINE -->
+    <section id="process" class="section" aria-labelledby="processTitle">
+      <div class="bar"><h3 id="processTitle" data-i18n="process.title">Processus</h3></div>
+      <div class="timeline">
+        <div class="step">
+          <span class="dot"></span>
+          <b data-i18n="process.1">Candidature</b>
+          <p class="muted" data-i18n="process.1_desc">Profil, track record, documentation technique</p>
+        </div>
+        <div class="step">
+          <span class="dot"></span>
+          <b data-i18n="process.2">Évaluation</b>
+          <p class="muted" data-i18n="process.2_desc">Tests, vérifications, cadre du risque</p>
+        </div>
+        <div class="step">
+          <span class="dot"></span>
+          <b data-i18n="process.3">Sandbox</b>
+          <p class="muted" data-i18n="process.3_desc">Données démo/historiques, API, webhooks</p>
+        </div>
+        <div class="step">
+          <span class="dot"></span>
+          <b data-i18n="process.4">Go‑Live</b>
+          <p class="muted" data-i18n="process.4_desc">Monitoring, coupe‑circuits, rev‑share</p>
+        </div>
+      </div>
+      <div class="cta-wide">
+        <a class="btn btn-primary" href="#apply" data-i18n="cta.apply">Devenir partenaire</a>
+      </div>
+    </section>
+
+    <!-- FAQ ENRICHIE -->
+    <section id="faq" class="section faq" aria-labelledby="faqTitle">
+      <div class="bar"><h3 id="faqTitle">FAQ</h3></div>
+      <div class="inner">
+        <details>
+          <summary data-i18n="faq.q1">Rémunération</summary>
+          <div class="q" data-i18n="faq.a1">Salaire possible + part variable sur frais de performance; accès Défi Capital pour les meilleurs.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">Sécurité & conformité</summary>
+          <div class="q" data-i18n="faq.a2">KYC, limites de risque strictes, coupe‑circuits et bots de sécurité.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">Intégration</summary>
+          <div class="q" data-i18n="faq.a3">APIs + sandbox, accompagnement support.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">DAO</summary>
+          <div class="q" data-i18n="faq.a4">Influencez la feuille de route, pas la gestion des investissements.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="apply" class="section" aria-labelledby="applyTitle">
+      <div class="bar"><h3 id="applyTitle" data-i18n="apply.title">Prêt à rejoindre ORV ?</h3></div>
+      <div class="inner">
+        <p class="muted" data-i18n="apply.desc">Soumettez votre profil, vos références et votre approche. Réponse sous 5 à 10 jours ouvrés.</p>
+        <div class="cta">
+          <a href="#" class="btn btn-primary" data-i18n="cta.apply">Devenir partenaire</a>
+    <a href="#" class="btn" data-i18n="cta.contact">Nous contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>© ORV • <span data-i18n="footer.partners">Partenaires</span></footer>
+  </div>
+
+  <script>
+    // Dictionnaire FR/EN enrichi
+    const dict = {
+      fr: {
+        "k.partners":"Partenaires",
+        "hero.title":"Co-créez le futur de la finance collaborative.",
+        "hero.subtitle":"Plateforme où votre expertise — trader, expert financier ou développeur de bot — trouve sa pleine valeur. Rejoignez un écosystème en croissance et amplifiez votre impact.",
+        "cta.apply":"Devenir partenaire",
+        "cta.discover":"Découvrir",
+        "cta.contact":"Nous contacter",
+        "specs.cats":"3 catégories","specs.cats_desc":"Traders • Experts • Bots",
+        "specs.sandbox":"Sandbox","specs.sandbox_desc":"Tests & intégration",
+        "specs.rev":"Rev‑share","specs.rev_desc":"Modèle transparent",
+        "specs.withdraw":"Retraits","specs.withdraw_desc":"24–48 h ouvrées",
+        "categories.title":"Votre expertise, notre force",
+        "categories.trader_pill":"Trader certifié",
+        "categories.trader_title":"Monétisez votre discipline",
+        "categories.trader_desc":"Accédez au capital de la communauté avec un modèle de rémunération stable, pour vous concentrer sur le trading.",
+        "categories.expert_pill":"Experts & dev bots",
+        "categories.expert_title":"Intégrez vos stratégies",
+        "categories.expert_desc":"Exécution sécurisée et auditable pour monétiser vos algorithmes et contribuer à la performance.",
+        "categories.algo_pill":"Fournisseurs d'algo",
+        "categories.algo_title":"Connectez vos bots",
+        "categories.algo_desc":"APIs et environnement sécurisé pour distribuer vos stratégies à une audience qualifiée.",
+        "process.title":"Processus",
+        "process.1":"Candidature","process.1_desc":"Profil, track record, documentation technique",
+        "process.2":"Évaluation","process.2_desc":"Tests, vérifications, cadre du risque",
+        "process.3":"Sandbox","process.3_desc":"Données démo/historiques, API, webhooks",
+        "process.4":"Go‑Live","process.4_desc":"Monitoring, coupe‑circuits, rev‑share",
+        "apply.title":"Prêt à rejoindre ORV ?","apply.desc":"Soumettez votre profil, vos références et votre approche. Réponse sous 5 à 10 jours ouvrés.",
+        "footer.partners":"Partenaires",
+        "faq.q1":"Rémunération",
+        "faq.a1":"Salaire possible + part variable sur frais de performance; accès Défi Capital pour les meilleurs.",
+        "faq.q2":"Sécurité & conformité",
+        "faq.a2":"KYC, limites de risque strictes, coupe‑circuits et bots de sécurité.",
+        "faq.q3":"Intégration",
+        "faq.a3":"APIs + sandbox, accompagnement support.",
+        "faq.q4":"DAO",
+        "faq.a4":"Influencez la feuille de route, pas la gestion des investissements."
+      },
+      en: {
+        "k.partners":"Partners",
+        "hero.title":"Co-create the future of collaborative finance.",
+        "hero.subtitle":"Platform where your expertise — trader, financial expert or bot developer — finds its full value. Join a growing ecosystem and amplify your impact.",
+        "cta.apply":"Become a partner",
+        "cta.discover":"Discover",
+        "cta.contact":"Contact us",
+        "specs.cats":"3 categories","specs.cats_desc":"Traders • Experts • Bots",
+        "specs.sandbox":"Sandbox","specs.sandbox_desc":"Tests & integration",
+        "specs.rev":"Rev‑share","specs.rev_desc":"Transparent model",
+        "specs.withdraw":"Withdrawals","specs.withdraw_desc":"24–48 business hours",
+        "categories.title":"Your expertise, our strength",
+        "categories.trader_pill":"Certified trader",
+        "categories.trader_title":"Monetize your discipline",
+        "categories.trader_desc":"Access community capital with a stable compensation model, to focus on trading.",
+        "categories.expert_pill":"Experts & bot devs",
+        "categories.expert_title":"Integrate your strategies",
+        "categories.expert_desc":"Secure and auditable execution to monetize your algorithms and contribute to performance.",
+        "categories.algo_pill":"Algorithm providers",
+        "categories.algo_title":"Connect your bots",
+        "categories.algo_desc":"APIs and secure environment to distribute your strategies to a qualified audience.",
+        "process.title":"Process",
+        "process.1":"Application","process.1_desc":"Profile, track record, technical documentation",
+        "process.2":"Evaluation","process.2_desc":"Tests, checks, risk framework",
+        "process.3":"Sandbox","process.3_desc":"Demo/historical data, API, webhooks",
+        "process.4":"Go‑Live","process.4_desc":"Monitoring, kill‑switches, rev‑share",
+        "apply.title":"Ready to join ORV?","apply.desc":"Submit your profile, references and approach. We reply within 5–10 business days.",
+        "footer.partners":"Partners",
+        "faq.q1":"Compensation",
+        "faq.a1":"Possible salary + variable part on performance fees; access to Capital Challenge for the best.",
+        "faq.q2":"Security & compliance",
+        "faq.a2":"KYC, strict risk limits, kill‑switches and security bots.",
+        "faq.q3":"Integration",
+        "faq.a3":"APIs + sandbox, support assistance.",
+        "faq.q4":"DAO",
+        "faq.a4":"Influence the roadmap, not investment management."
+      }
+    };
+
+    let current = 'fr';
+
+    // Fonctions utilitaires
+    function setLang(lang){
+      current = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        const txt = dict[lang][key];
+        if(typeof txt === 'string'){ el.textContent = txt; }
+      });
+      document.getElementById('langToggle').textContent = lang === 'fr' ? 'FR / EN' : 'EN / FR';
+    }
+
